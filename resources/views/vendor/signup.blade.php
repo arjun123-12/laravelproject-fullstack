@@ -16,6 +16,11 @@
                     </div>
 
                     <div class="col-lg-6">
+                        @if(session('msg'))
+                        <div class="alert alert-success text-center">
+                            {{ session('msg') }}
+                        </div>
+                        @endif
                         <div>
                             <form method="POST" action="{{url('vendor/signup')}}">
                                 @csrf
@@ -62,6 +67,8 @@
                                 </div>
 
                                 <button type="submit" class="btn btn-primary text-light form-control form-control-lg">Signup</button>
+
+
                                 <div class="text-center p-2">Have an account? <a href="{{url('vendor/login')}}" class="text-decoration-none">Login</a></div>
                             </form>
                         </div>

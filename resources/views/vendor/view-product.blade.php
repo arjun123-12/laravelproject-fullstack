@@ -4,104 +4,93 @@
 @endpush
 
 @section('content')
-        
-            <div id="layoutSidenav_content">
-                <main>
-                    <div class="container-fluid px-4">
-                    
-                        <div class="card p-4 mt-4">
-                            <div class="row">
-                                <div class="col-xl-12 col-md-12">
-                                    <div class="d-flex">
-                                        <h4>View Products</h4>
-                                        
-                                    </div>
-                                    <div class="mt-3">
-                                    <table id="datatablesSimple">
+
+<div id="layoutSidenav_content">
+    <main>
+        <div class="container-fluid px-4">
+
+            <div class="card p-4 mt-4">
+                @session('msg')
+                <div class="alert alert-success">{{ session('msg') }}</div>
+                @endsession
+                <div class="row">
+                    <div class="col-xl-12 col-md-12">
+                        <div class="d-flex">
+                            <h4>View Products</h4>
+
+                        </div>
+                        <div class="mt-3">
+                            <table id="datatablesSimple">
                                 <thead>
                                     <tr>
-                                    <th scope="col"><h5>Product</h5></th>
-                                    <th scope="col"><h5>Price</h5></th>
-                                    <th scope="col"><h5>Category</h5></th>
-                                    <th scope="col"><h5>Stock</h5></th>
-                                    <th scope="col"><h5>Description</h5></th>
-                                    <th scope="col"><h5>Action</h5></th>
-                                    
+                                        <th scope="col">
+                                            <h5>Product</h5>
+                                        </th>
+                                        <th scope="col">
+                                            <h5>Price</h5>
+                                        </th>
+                                        <th scope="col">
+                                            <h5>Category</h5>
+                                        </th>
+                                        <th scope="col">
+                                            <h5>Stock</h5>
+                                        </th>
+                                        <th scope="col">
+                                            <h5>Description</h5>
+                                        </th>
+                                        <th scope="col">
+                                            <h5>Action</h5>
+                                        </th>
+
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr >
-                                    <th>
-                                        <div class="d-flex">
-                                            <div>
-                                                <img src="{{asset('assets/images/products/5.jpg')}}" style="width:70px;" class="rounded-3">
-                                            </div>
-                                            <div class="p-3"><h5>Camera</h5></div>
-                                        </div>
-                                    </th>
-                                    <td >₹ 599.00</td>
-                                    <td>Electronics</td>
-                                    <td>25</td>
-                                    <td>Reference site about Lorem Ipsum</td>
-                                    <td>
-                                        <a href="{{url('vendor/edit-product')}}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
-                                        <a href="#" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                
-                                    </tr>
+                                    @if($products->count() > 0)
+                                    @foreach ($products as $product )
+
 
                                     <tr>
-                                    <th>
-                                        <div class="d-flex">
-                                            <div>
-                                                <img src="{{asset('assets/images/products/9.jpg')}}" style="width:70px;" class="rounded-3">
+                                        <th>
+                                            <div class="d-flex">
+                                                <div>
+                                                    <img src="{{asset('storage/'.$product->p_image)}}" style="width:70px;" class="rounded-3">
+                                                </div>
+                                                <div class="p-3">
+                                                    <h5>{{ $product->p_name }}</h5>
+                                                </div>
                                             </div>
-                                            <div class="p-3"><h5>Handbag</h5></div>
-                                        </div>
-                                    </th>
-                                    <td >₹ 599.00</td>
-                                    <td>Fashion</td>
-                                    <td>25</td>
-                                    <td>Reference site about Lorem Ipsum</td>
-                                    <td>
-                                        <a href="{{url('vendor/edit-product')}}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
-                                        <a href="#" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></a>
-                                    </td>
-                    
-                                    </tr>
+                                        </th>
+                                        <td>{{ $product->p_price}}</td>
+                                        <td>{{ $product->category->c_name}}</td>
+                                        <td>{{ $product->p_stock}}</td>
+                                        <td>{{ $product->p_description}}</td>
+                                        <td>
+                                            <a href="{{url('vendor/edit-product',$product->p_id)}}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
+                                            <form method="POST" action="{{url('vendor/delete-product',$product->p_id)}}" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                                            </form>
+                                        </td>
 
-                                    <tr>
-                                    <th>
-                                        <div class="d-flex">
-                                            <div>
-                                                <img src="{{asset('assets/images/products/2.jpg')}}" style="width:70px;" class="rounded-3">
-                                            </div>
-                                            <div class="p-3"><h5>Watch</h5></div>
-                                        </div>
-                                    </th>
-                                    <td >₹ 599.00</td>
-                                    <td>Electronics</td>
-                                    <td>25</td>
-                                    <td>Reference site about Lorem Ipsum</td>
-                                    <td>
-                                        <a href="{{url('vendor/edit-product')}}" class="btn btn-primary btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
-                                        <a href="#" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                    
                                     </tr>
-                                    
+                                    @endforeach
+
+
+                                    @endif
+
+
                                 </tbody>
-                                </table>
-                                    </div>
-                                        
-                                </div>
-                            </div>
-                        </div>     
+                            </table>
+                        </div>
+
                     </div>
-                </main>
+                </div>
+            </div>
+        </div>
+    </main>
 
 
-                
 
-@endsection
-                
+
+    @endsection
